@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ceuu150fmggvr"]
+
+[ext_resource type="PackedScene" uid="uid://d0ypm0v45pwdv" path="res://art/player.glb" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://cnd3r3qyfy5so" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fplft"]
+radius = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hag8v"]
+height = 1.5
+radius = 1.0
+
+[node name="Player" type="CharacterBody3D" unique_id=956552006]
+collision_mask = 6
+script = ExtResource("1_onrkg")
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1021306182]
+
+[node name="Character" parent="Pivot" unique_id=1372821814 instance=ExtResource("1_4flbx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=475016492]
+transform = Transform3D(1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("SphereShape3D_fplft")
+
+[node name="MobDetector" type="Area3D" parent="." unique_id=550738096]
+monitorable = false
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1135684477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -21)
+shape = SubResource("CylinderShape3D_hag8v")
+
+[connection signal="hit" from="." to="." method="_on_hit"]
+[connection signal="body_entered" from="MobDetector" to="." method="_on_mob_detector_body_entered"]

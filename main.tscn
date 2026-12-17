@@ -1,0 +1,134 @@
+[gd_scene format=3 uid="uid://2wap0283yk0r"]
+
+[ext_resource type="Script" uid="uid://cc8n3086pvl18" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ceuu150fmggvr" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://defdm2qdva75q" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="FontFile" uid="uid://cyxhh7ddkn62q" path="res://fonts/Montserrat-Medium.ttf" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://bq4lq2wbf1rkc" path="res://score_label.gd" id="5_7mycd"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hag8v"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hag8v"]
+size = Vector3(60, 2, 60)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_os8r4"]
+albedo_color = Color(0.43227202, 0.6346301, 0.9188808, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hag8v"]
+material = SubResource("StandardMaterial3D_os8r4")
+
+[sub_resource type="Curve3D" id="Curve3D_lquwl"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -29.989017, 0, -29.984673, 0, 0, 0, 0, 0, 0, 30.003992, 0, -30.0395, 0, 0, 0, 0, 0, 0, 30.01487, 0, 29.98633, 0, 0, 0, 0, 0, 0, -29.99401, 0, 30.000689, 0, 0, 0, 0, 0, 0, -29.987803, 0, -29.984068),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[sub_resource type="Theme" id="Theme_hag8v"]
+default_font = ExtResource("4_lquwl")
+default_font_size = 22
+
+[node name="Main" type="Node" unique_id=819708222]
+script = ExtResource("1_h2yge")
+mob_scene = ExtResource("2_1bvp3")
+
+[node name="Ground" type="StaticBody3D" parent="." unique_id=636141144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground" unique_id=110885998]
+shape = SubResource("BoxShape3D_hag8v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground" unique_id=1283172354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+mesh = SubResource("BoxMesh_hag8v")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2000964844]
+transform = Transform3D(0.99999994, -8.940697e-08, -2.3460072e-23, 5.037526e-22, -1.4065776e-09, 0.99999994, -8.9406974e-08, -1, -1.4065835e-09, 0, 12, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." unique_id=956552006 instance=ExtResource("1_ig7tw")]
+
+[node name="CameraPivot" type="Marker3D" parent="." unique_id=1810343272]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=1182164168]
+transform = Transform3D(1, 3.496911e-07, 0, -3.496911e-07, 1, 0, 0, 0, 1, 0, 3, 19)
+projection = 1
+size = 19.0
+
+[node name="Cylinders" type="Node3D" parent="." unique_id=429539646]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Cylinders" unique_id=43877548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, 30)
+mesh = SubResource("CylinderMesh_hag8v")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Cylinders" unique_id=1455981236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, -30)
+mesh = SubResource("CylinderMesh_hag8v")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Cylinders" unique_id=117062698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 30)
+mesh = SubResource("CylinderMesh_hag8v")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Cylinders" unique_id=874122974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39, 0, -30)
+mesh = SubResource("CylinderMesh_hag8v")
+
+[node name="SpawnPath" type="Path3D" parent="." unique_id=1606712638]
+curve = SubResource("Curve3D_lquwl")
+
+[node name="SpawnLocation" type="PathFollow3D" parent="SpawnPath" unique_id=916126730]
+transform = Transform3D(0.0009138146, 0, -0.9999996, 0, 1, 0, 0.9999996, 0, 0.0009138146, -29.989017, 0, -29.984673)
+
+[node name="MobTimer" type="Timer" parent="." unique_id=583247420]
+wait_time = 0.5
+autostart = true
+
+[node name="UserInterface" type="Control" parent="." unique_id=1635131124]
+layout_mode = 3
+anchor_right = 0.9875
+anchor_bottom = 1.0148149
+offset_right = 40.0
+offset_bottom = 40.0
+theme = SubResource("Theme_hag8v")
+metadata/_edit_use_anchors_ = true
+
+[node name="ScoreLabel" type="Label" parent="UserInterface" unique_id=887457900]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 21.0
+offset_right = 143.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Score: 0"
+script = ExtResource("5_7mycd")
+
+[node name="Retry" type="ColorRect" parent="UserInterface" unique_id=683853000]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="UserInterface/Retry" unique_id=2056184327]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.5
+offset_top = -14.0
+offset_right = 109.5
+offset_bottom = 14.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press Enter to retry."
+
+[connection signal="timeout" from="MobTimer" to="." method="_on_mob_timer_timeout"]
